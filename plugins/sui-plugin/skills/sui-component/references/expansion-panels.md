@@ -20,7 +20,7 @@ Types: `node_modules/@khsura/sui/@types/definitions/props/propsExpansionPanels.d
 | `expandIcon` | `string` | — | no | — |
 | `expandIconSize` | `SizePropertyType` | — | no | `default`, `extra`, `large`, `mini`, `small` |
 | `mandatory` | `boolean` | — | no | — |
-| `modelValue` | `(number[] & GroupItemValue[])` | `[]` | no | — |
+| `modelValue` | `(string \| number)[]` | `[]` | no | — |
 | `multiple` | `boolean` | — | no | — |
 
 **SExpansionPanels slots**
@@ -33,7 +33,7 @@ Types: `node_modules/@khsura/sui/@types/definitions/props/propsExpansionPanels.d
 
 | Event | Payload |
 | --- | --- |
-| `update:modelValue` | `[value: GroupItemValue[]]` |
+| `update:modelValue` | `[value: (string \| number)[]]` |
 
 <!-- generated:api:end SExpansionPanels -->
 
@@ -56,11 +56,12 @@ Types: `node_modules/@khsura/sui/@types/definitions/props/propsExpansionPanels.d
 
 **SExpansionPanel props**
 
-| Prop | Type | Default | Required | Values |
-| --- | --- | --- | --- | --- |
-| `activeClass` | `string \| null` | — | no | — |
-| `disabled` | `boolean` | — | no | — |
-| `index` | `number \| null` | — | no | — |
+| Prop | Type | Default | Required | Values | Description |
+| --- | --- | --- | --- | --- | --- |
+| `activeClass` | `string \| null` | — | no | — | — |
+| `disabled` | `boolean` | — | no | — | — |
+| `index` | `number \| string \| null` | — | no | — | — |
+| `value` | `number \| string \| null` | — | no | — | Identifies the panel in the `SExpansionPanels` v-model: the panel is open while its value is in the model. Same as `index`; `value` wins when both are set. Without either, the panel's `:key` is used. |
 
 **SExpansionPanel slots**
 

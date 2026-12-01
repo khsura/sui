@@ -1,7 +1,6 @@
 export * from './activatorService'
 export * from './clickOutsideService'
 export * from './contentService'
-export * from './expandableItemCoreService'
 export * from './groupCoreItemService'
 export * from './groupCoreService'
 export * from './layoutCoreService'

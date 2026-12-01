@@ -1,5 +1,4 @@
 import { computed, inject } from 'vue'
-import { useExpandableItemCoreService } from './core'
 import { ProviderName } from '@/app/configs'
 
 export const useExpandableItemService = () => {
@@ -8,11 +7,8 @@ export const useExpandableItemService = () => {
     toggle: () => undefined,
   })
 
-  const { maxHeight } = useExpandableItemCoreService(isExpanded)
-
   return {
     isExpanded,
-    maxHeight,
     toggle,
   }
 }

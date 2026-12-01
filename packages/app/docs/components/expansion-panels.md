@@ -14,7 +14,7 @@ Root container that manages the expanded state.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `modelValue` | `number[] \| null` | `[]` | `index` values of the currently expanded panels |
+| `modelValue` | `Array<string \| number> \| null` | `[]` | `value` (or `index`) of each expanded panel |
 | `multiple` | `boolean` | `false` | Allow multiple panels open simultaneously |
 | `mandatory` | `boolean` | `false` | At least one panel must always be open (opens the first panel if the model is empty) |
 | `expandIcon` | `MaterialDesignIcon` | `'$expand'` | Expand/collapse icon |
@@ -22,7 +22,16 @@ Root container that manages the expanded state.
 
 ### Model
 
-`v-model` — `number[]` array holding the `index` prop of each open panel. Emits `update:modelValue`.
+`v-model` — array holding the `value` (or `index`) of each open panel. A panel whose value is in the initial model renders open on first paint, server-rendered HTML included. Emits `update:modelValue`.
+
+```vue
+<SExpansionPanels v-model="openPanels" multiple>
+  <SExpansionPanel value="specialCases">…</SExpansionPanel>
+</SExpansionPanels>
+<!-- const openPanels = ref(hasSpecialCases ? ['specialCases'] : []) -->
+```
+
+Give every panel a `value` (or `index`, or `:key` in a `v-for`). A panel with none gets an auto-generated id that no model can name, so it can only be opened by clicking.
 
 ### Slots
 
@@ -40,7 +49,8 @@ Single collapsible panel.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `index` | `number` | vnode `key`, else an auto-generated id | Panel identity — the value stored in the `v-model` array |
+| `value` | `string \| number` | — | Panel identity — the value stored in the `v-model` array. Wins over `index` |
+| `index` | `string \| number` | vnode `key`, else an auto-generated id | Same as `value` (older name) |
 
 ### Slots
 
@@ -66,7 +76,7 @@ Clickable header row that triggers collapse/expand.
 
 ## SExpansionPanelContent
 
-Collapsible body content.
+Collapsible body content. An open panel takes its height from its content, so fields with hints, validation messages and content that loads later are never cut off. A closed panel's content is `inert` (not focusable or read out).
 
 ### Slots
 
@@ -143,7 +153,7 @@ const expanded = ref<number[]>([0]) // panel with :index="0" open by default
 
 ## Notes
 
-- `modelValue` holds each open panel's `index` prop value, not its DOM position. Without `index` (or a numeric `key`) a panel gets an auto-generated id and a model like `[0]` never matches it — with `v-for`, set `:index="i"`.
+- `modelValue` holds each open panel's `value` (or `index`), not its DOM position. Without `value`, `index` or `key` a panel gets an auto-generated id and a model like `[0]` never matches it — with `v-for`, set `:value="item.id"`.
 - A `disabled` attribute on a panel has no effect; control open state through `v-model`.
 - `mandatory` + `multiple="false"` ensures exactly one panel is always open (standard accordion behavior).
 - `mandatory` + `multiple="true"` ensures at least one is always open.

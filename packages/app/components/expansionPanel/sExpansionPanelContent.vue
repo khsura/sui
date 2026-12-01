@@ -1,36 +1,45 @@
 <template>
-  <section :class="classes" :style="styles">
-    <div class="s_expansionPanelContent__content">
-      <slot :is-expanded="isExpanded"></slot>
+  <section :class="classes" :inert="isCollapsed || undefined">
+    <div class="s_expansionPanelContent__clip">
+      <div class="s_expansionPanelContent__content">
+        <slot :is-expanded="isExpanded"></slot>
+      </div>
     </div>
   </section>
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getNumericCssAttribute } from '@/app/lib'
 import { useExpandableItemService } from '@/app/services'
 
-const { isExpanded, maxHeight } = useExpandableItemService()
+const { isExpanded } = useExpandableItemService()
+// `null` means no SExpansionPanel above: show the content.
+const isCollapsed = computed(() => isExpanded.value === false)
 
 const classes = computed(() => {
   return {
     s_expansionPanelContent: true,
-    's_expansionPanelContent--expanded': isExpanded.value,
-  }
-})
-
-const styles = computed(() => {
-  return {
-    maxHeight: getNumericCssAttribute(maxHeight.value),
+    's_expansionPanelContent--expanded': !isCollapsed.value,
   }
 })
 </script>
 
 <style lang="scss">
+// The open height comes from the content itself (grid row 0fr → 1fr), so it grows with
+// hints, validation messages and late-loading fields instead of a height measured once.
 .s_expansionPanelContent {
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   border-bottom: thin solid s_getAppColor('border');
-  transition: all $s_primaryTransition;
+  transition: grid-template-rows $s_primaryTransition;
+
+  &--expanded {
+    grid-template-rows: 1fr;
+  }
+
+  &__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
 
   &__content {
     padding: calc($s_spacer * 4);
