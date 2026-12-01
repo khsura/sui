@@ -8,10 +8,9 @@ import { provide } from 'vue'
 import { ProviderPropsName } from '@/app/configs'
 import { type PropsExpansionPanels } from '@/app/definitions'
 import { useGroupService } from '@/app/services'
-import type { GroupItemValue } from '@/app/types/core'
 
 const props = defineProps<PropsExpansionPanels>()
-const model = defineModel<GroupItemValue[]>({ default: () => [], required: false })
+const model = defineModel<Array<string | number>>({ default: () => [], required: false })
 
 provide(ProviderPropsName.expansionPanelsProps, props)
 useGroupService(props, model)
