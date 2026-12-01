@@ -101,6 +101,10 @@ import {
   WHITESPACE_CHARACTER_PATTERN,
   RECIPE_TABBED_SECTIONS,
   RULE_TABS_IN_SLIDE_GROUP,
+  RULE_EXPANSION_PANEL_WITHOUT_VALUE,
+  EXPANSION_PANELS_COMPONENT,
+  EXPANSION_PANEL_COMPONENT,
+  EXPANSION_PANEL_IDENTITY_ATTRIBUTES,
   SLIDE_GROUP_COMPONENT,
   TABS_COMPONENT,
   GRID_ROW_COMPONENT,
@@ -856,6 +860,33 @@ export const tabsInSlideGroupRule: TemplateRule = {
   },
 }
 
+export const expansionPanelWithoutValueRule: TemplateRule = {
+  id: RULE_EXPANSION_PANEL_WITHOUT_VALUE,
+  check: ({ element, ancestors }) => {
+    const panels = isComponentTag(element.tag, EXPANSION_PANEL_COMPONENT)
+      ? [...ancestors].reverse().find((ancestor) => isComponentTag(ancestor.tag, EXPANSION_PANELS_COMPONENT))
+      : undefined
+
+    const hasIdentity = EXPANSION_PANEL_IDENTITY_ATTRIBUTES.some((name) => findPropAttribute(element, name))
+
+    if (!panels || !modelBinding(panels) || hasIdentity || hasObjectSpread(element)) {
+      return []
+    }
+
+    return [
+      {
+        ...positionOf(element),
+        rule: RULE_EXPANSION_PANEL_WITHOUT_VALUE,
+        severity: SEVERITY_WARNING,
+        message:
+          '`SExpansionPanel` has no `value`, `index` or `key`: it gets an auto-generated id, so the `SExpansionPanels` v-model can never open it (a model like `[0]` does not mean "the first panel").',
+        fixHint:
+          'Give each panel the value the model holds: `<SExpansionPanel value="specialCases">` with `ref([\'specialCases\'])`, or `:value="item.id"` in a `v-for` (`:index` on SUI before 1.23.0).',
+      },
+    ]
+  },
+}
+
 export const behaviourRules: TemplateRule[] = [
   nativeValidationInFormRule,
   hideDetailsHidesLabelRule,
@@ -876,4 +907,5 @@ export const behaviourRules: TemplateRule[] = [
   rowInsetFromTextRule,
   numberInputPreferredRule,
   tabsInSlideGroupRule,
+  expansionPanelWithoutValueRule,
 ]

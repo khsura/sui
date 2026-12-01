@@ -96,6 +96,7 @@ export const RULE_RAW_FILE_INPUT = 'raw-file-input'
 export const RULE_FILE_INPUT_CHANGE_EVENT = 'file-input-change-event'
 export const RULE_TABS_IN_SLIDE_GROUP = 'tabs-in-slide-group'
 export const RULE_ROW_INSET_FROM_TEXT = 'row-inset-from-text'
+export const RULE_EXPANSION_PANEL_WITHOUT_VALUE = 'expansion-panel-without-value'
 
 /**
  * The first `@khsura/sui` release with the M2 hardening fixes (SForm `novalidate`, SCheckbox label with
@@ -132,6 +133,10 @@ export const DIRECTIVE_ON = 'on'
 export const APP_COMPONENT = 'SApp'
 export const TABS_COMPONENT = 'STabs'
 export const SLIDE_GROUP_COMPONENT = 'SSlideGroup'
+export const EXPANSION_PANELS_COMPONENT = 'SExpansionPanels'
+export const EXPANSION_PANEL_COMPONENT = 'SExpansionPanel'
+/** What an SExpansionPanel is matched by in the SExpansionPanels model (`value` since 1.23.0). */
+export const EXPANSION_PANEL_IDENTITY_ATTRIBUTES = ['value', 'index', 'key']
 /** `height: 100%`; a direct child of SApp with it grows into SApp's flex column (since 1.20.0). */
 export const HEIGHT_FILL_CLASS = 's_height--fill'
 export const LAYOUT_COMPONENT = 'SLayout'
