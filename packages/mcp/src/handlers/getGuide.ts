@@ -11,7 +11,7 @@ export const registerGetGuideTool = (server: McpServer, guideSourceOptions: Guid
     GET_GUIDE_TOOL_NAME,
     {
       description:
-        'Returns one @khsura/sui setup guide as markdown, taken from the current SUI docs: installation (Vue and Nuxt, styles, @mdi/font), theming (theme colors and dark mode), component-defaults, display (useDisplay breakpoints), i18n, common-mistakes. Unknown topics return the topic list.',
+        'Returns one @khsura/sui setup guide as markdown, taken from the current SUI docs: installation (Vue and Nuxt, styles, @mdi/font), theming (theme colors and dark mode), component-defaults, icons (icon aliases such as $close and the createSUI icons option), display (useDisplay breakpoints), i18n, common-mistakes. Unknown topics return the topic list.',
       inputSchema: getGuideInputSchema,
     },
     ({ topic }) => {

@@ -2,6 +2,7 @@ export const GUIDE_TOPICS = [
   'installation',
   'theming',
   'component-defaults',
+  'icons',
   'display',
   'i18n',
   'common-mistakes',
