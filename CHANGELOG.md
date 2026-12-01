@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.21.0](https://github.com/khsura/sui/compare/root-v1.20.0...root-v1.21.0) (2026-12-01)
+
+
+### Features
+
+* **app:** icon aliases ($close, $expand, …) configurable with createSUI({ icons: { aliases } }) ([3dfc7e6](https://github.com/khsura/sui/commit/3dfc7e6728ee970c81967433fca3a01681a4997b))
+
+
+### Bug Fixes
+
+* **app:** expansion panels open from their v-model value and fit their content ([f7d7a4d](https://github.com/khsura/sui/commit/f7d7a4d44e097a9fe359aa912853c34aaffa9a4e))
+
 ## [1.20.0](https://github.com/khsura/sui/compare/root-v1.19.0...root-v1.20.0) (2026-11-22)
 
 
