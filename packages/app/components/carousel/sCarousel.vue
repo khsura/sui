@@ -58,15 +58,15 @@ const styleList = computed(() => {
 })
 
 const rawProps = withDefaults(defineProps<PropsCarousel>(), {
-  delimiterIcon: 'mdi-circle',
+  delimiterIcon: '$delimiter',
   height: 500,
   interval: 6000,
   controlsBackgroundColor: '#0000004d',
   cycle: true,
   noAnimation: false,
   touch: true,
-  prevIcon: 'mdi-chevron-left',
-  nextIcon: 'mdi-chevron-right',
+  prevIcon: '$prev',
+  nextIcon: '$next',
 })
 
 const props = useComponentDefaultsService('SCarousel', rawProps)

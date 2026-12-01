@@ -51,8 +51,8 @@ import type { PropsDatePickerItemSwitch } from '@/app/definitions'
 import { useDatePickerItemSwitchService } from '@/app/services'
 
 const props = withDefaults(defineProps<PropsDatePickerItemSwitch>(), {
-  prevIcon: 'mdi-chevron-left',
-  nextIcon: 'mdi-chevron-right',
+  prevIcon: '$prev',
+  nextIcon: '$next',
   // icon-only buttons need a name; SDatePicker passes its own labels through when given
   prevAriaLabel: 'Previous',
   nextAriaLabel: 'Next',

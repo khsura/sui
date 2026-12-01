@@ -9,7 +9,7 @@ export type PropsAvatar = {
   alt?: string | undefined
   /** Initials shown when there is no image or it fails to load. Keep it to 1–3 characters, such as `JD`, not a full name. */
   text?: string | undefined
-  /** Material Design icon shown when there is neither an image nor text. Defaults to `mdi-account`. */
+  /** Material Design icon shown when there is neither an image nor text. Defaults to `$account` (`mdi-account` unless `createSUI({ icons })` changes it). */
   icon?: MaterialDesignIcon | undefined
 } & PropsColor &
   PropsSizeUnion &

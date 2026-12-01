@@ -42,7 +42,7 @@ Types: `node_modules/@khsura/sui/@types/definitions/props/propsExpansionPanels.d
 - `modelValue`: `index` values of open panels (use `v-model`)
 - `multiple`: Allow several panels open at once
 - `mandatory`: Keep at least one panel open. Opens the first one if the model is empty
-- `expandIcon`: Header toggle icon (default: `'mdi-chevron-down'`)
+- `expandIcon`: Header toggle icon (default: the `$expand` icon alias, `mdi-chevron-down`)
 - `expandIconSize`: Toggle icon size
 - `default` (slot): `SExpansionPanel` components
 - `update:modelValue` (event): Open panels changed

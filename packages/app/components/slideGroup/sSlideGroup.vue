@@ -9,7 +9,7 @@
           :disabled="!canGoPrevious"
           @click="prev()"
         >
-          <SIcon icon="mdi-chevron-left"></SIcon>
+          <SIcon icon="$prev"></SIcon>
         </SButton>
       </slot>
     </div>
@@ -29,7 +29,7 @@
           :disabled="!canGoNext"
           @click="next()"
         >
-          <SIcon icon="mdi-chevron-right"></SIcon>
+          <SIcon icon="$next"></SIcon>
         </SButton>
       </slot>
     </div>

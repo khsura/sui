@@ -1,3 +1,6 @@
+/** Class prefix of a Material Design Icons icon; SIcon adds the `mdi` base class only for these. */
+export const materialDesignIconClassPrefix = 'mdi-'
+
 export const materialDesignIconExtras = [
   'mdi-18px',
   'mdi-24px',

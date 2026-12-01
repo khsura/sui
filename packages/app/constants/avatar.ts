@@ -1,5 +1,5 @@
 // The icon an avatar shows when it has neither a loaded image nor text.
-export const AVATAR_DEFAULT_ICON = 'mdi-account'
+export const AVATAR_DEFAULT_ICON = '$account'
 
 // The default accessible name of an avatar group's "+N" avatar.
 export const AVATAR_GROUP_MORE_LABEL = '{count} more'

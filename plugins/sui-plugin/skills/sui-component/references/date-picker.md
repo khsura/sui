@@ -126,9 +126,9 @@ Types: `node_modules/@khsura/sui/@types/definitions/props/propsDatePickerInput.d
 | `block` | `boolean` | — | no | — | Stretches the field to the width of its container. |
 | `carousel` | `boolean` | — | no | — | Renders prev/next buttons that step the model value by one period. |
 | `carouselNextAriaLabel` | `string \| null` | `"Next"` | no | — | — |
-| `carouselNextIcon` | `string` | `"mdi-chevron-right"` | no | — | — |
+| `carouselNextIcon` | `string` | `"$next"` | no | — | — |
 | `carouselPrevAriaLabel` | `string \| null` | `"Previous"` | no | — | — |
-| `carouselPrevIcon` | `string` | `"mdi-chevron-left"` | no | — | — |
+| `carouselPrevIcon` | `string` | `"$prev"` | no | — | — |
 | `color` | `string` | — | no | — | — |
 | `colorThreshold` | `number` | — | no | — | — |
 | `dateFormat` | `string` | `datePickerDisplayFormat.date` | no | — | — |
@@ -196,7 +196,7 @@ None.
 - `block`: Stretch to container width (otherwise hugs the value). Never wider than its container: in a narrow column it shrinks like `SInput`, keeps the calendar button and ends the value in an ellipsis
 - `width` / `maxWidth` / `minWidth`: Field size; the popup stays 280px wide
 - `carousel`: Prev/next buttons stepping one day / month / year
-- `carouselPrevIcon` / `carouselNextIcon`: Button icons (default: `'mdi-chevron-left'` / `'mdi-chevron-right'`)
+- `carouselPrevIcon` / `carouselNextIcon`: Button icons (default: the `$prev` / `$next` icon aliases, `mdi-chevron-left` / `mdi-chevron-right`)
 - `carouselPrevAriaLabel` / `carouselNextAriaLabel`: Button labels (default: `'Previous'` / `'Next'`)
 - `today`, `dateFormat`, `monthFormat`, `yearFormat`, `dense`, `color`: Forwarded to the popup picker
 - `update:modelValue` (event): Value changed

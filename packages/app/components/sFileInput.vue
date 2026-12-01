@@ -63,7 +63,7 @@
             size="small"
             @click="clear"
           >
-            <SIcon icon="mdi-close"></SIcon>
+            <SIcon icon="$clear"></SIcon>
           </SButton>
         </div>
       </template>

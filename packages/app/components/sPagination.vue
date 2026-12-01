@@ -11,7 +11,7 @@
           :disabled="!!props.disabled || !canGoBack"
           @click="setPage(paginationFirstPage)"
         >
-          <SIcon icon="mdi-chevron-double-left" />
+          <SIcon icon="$first" />
         </SButton>
       </li>
       <li class="s_pagination__slot">
@@ -24,7 +24,7 @@
           :disabled="!!props.disabled || !canGoBack"
           @click="setPage(page - 1)"
         >
-          <SIcon icon="mdi-chevron-left" />
+          <SIcon icon="$prev" />
         </SButton>
       </li>
       <li v-for="(item, index) in items" :key="`${item}-${index}`" class="s_pagination__slot">
@@ -54,7 +54,7 @@
           :disabled="!!props.disabled || !canGoForward"
           @click="setPage(page + 1)"
         >
-          <SIcon icon="mdi-chevron-right" />
+          <SIcon icon="$next" />
         </SButton>
       </li>
       <li v-if="showFirstLast" class="s_pagination__slot">
@@ -67,7 +67,7 @@
           :disabled="!!props.disabled || !canGoForward"
           @click="setPage(pageCount)"
         >
-          <SIcon icon="mdi-chevron-double-right" />
+          <SIcon icon="$last" />
         </SButton>
       </li>
     </ul>

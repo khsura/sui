@@ -15,7 +15,7 @@ Live examples: [SAvatar in Storybook](https://sui.surakh.com/?path=/docs/ui-comp
 | `image` | `string` | `undefined` | Image URL. When it is missing or fails to load, the avatar shows `text`, then `icon` |
 | `alt` | `string` | `undefined` | Accessible name, usually the person's name. Sets `role="img"` and `aria-label`. Leave it empty for a decorative avatar |
 | `text` | `string` | `undefined` | Initials, 1–3 characters (`JD`), shown when there is no image. Not a full name |
-| `icon` | `string` | `'mdi-account'` | Material Design icon shown when there is neither an image nor text |
+| `icon` | `string` | `'$account'` | Material Design icon shown when there is neither an image nor text |
 | `color` | `string` | `undefined` | Background color — preset name or CSS color (text and border color with `outlined`) |
 | `size` | `'mini' \| 'small' \| 'default' \| 'large' \| 'extra' \| number \| string` | `undefined` | Preset (24, 32, 40, 48, 56 px) or a custom size (`64`, `'4rem'`). Inside an `SAvatarGroup` the group's size is the default |
 | `borderRadius` | `'tile' \| 'rounded' \| number \| string` | `undefined` | Shape. Round by default; `rounded` gives rounded corners, `tile` square corners |

@@ -7,7 +7,7 @@
           <SListItemSubtitle v-if="subtitle">{{ subtitle }}</SListItemSubtitle>
         </SListItemContent>
         <SListItemAction align-center>
-          <SIcon icon="mdi-chevron-down" :rotated="isExpanded"></SIcon>
+          <SIcon icon="$expand" :rotated="isExpanded"></SIcon>
         </SListItemAction>
       </SListItem>
     </slot>

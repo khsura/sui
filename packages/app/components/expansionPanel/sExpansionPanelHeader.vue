@@ -8,7 +8,7 @@
       <SListItemAction align-center dense>
         <slot name="actions" :is-expanded="isExpanded">
           <SIcon
-            :icon="panelsProps?.expandIcon ?? 'mdi-chevron-down'"
+            :icon="panelsProps?.expandIcon ?? '$expand'"
             :rotated="isExpanded ?? false"
             :size="panelsProps?.expandIconSize"
           ></SIcon>
