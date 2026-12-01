@@ -371,6 +371,39 @@ describe('behaviour rules', () => {
     })
   })
 
+  describe('expansion-panel-without-value', () => {
+    const rule = 'expansion-panel-without-value'
+
+    const panel = (attributes: string) =>
+      `<SExpansionPanel ${attributes}><SExpansionPanelHeader>A</SExpansionPanelHeader></SExpansionPanel>`
+
+    it.each([
+      ['a panel with a value', `<SExpansionPanels v-model="open">${panel('value="a"')}</SExpansionPanels>`],
+      ['a panel with a bound index', `<SExpansionPanels v-model="open">${panel(':index="0"')}</SExpansionPanels>`],
+      [
+        'v-for panels with a key',
+        `<SExpansionPanels v-model="open">${panel('v-for="item in items" :key="item.id"')}</SExpansionPanels>`,
+      ],
+      ['panels without a model', `<SExpansionPanels>${panel('')}</SExpansionPanels>`],
+      [
+        'a panel with a v-bind spread',
+        `<SExpansionPanels v-model="open">${panel('v-bind="panelProps"')}</SExpansionPanels>`,
+      ],
+    ])('passes: %s', (_, code) => {
+      expect(issuesOf(rule, code)).toEqual([])
+    })
+
+    it('reports a panel the model cannot name', () => {
+      const [issue] = issuesOf(rule, `<SExpansionPanels v-model="open" multiple>\n  ${panel('')}\n</SExpansionPanels>`)
+
+      expect(issue).toMatchObject({ severity: 'warning', line: 2, column: 3 })
+    })
+
+    it('reports it under a :model-value binding too', () => {
+      expect(issuesOf(rule, `<SExpansionPanels :model-value="open">${panel('')}</SExpansionPanels>`)).toHaveLength(1)
+    })
+  })
+
   describe('row-inset-from-text', () => {
     const rule = 'row-inset-from-text'
     const columns = '<SColumn :cols="6">A</SColumn><SColumn :cols="6">B</SColumn>'
