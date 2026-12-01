@@ -1,4 +1,5 @@
 import { thresholds, scrollBarWidth } from './core'
+import { defaultIconAliases } from './iconAlias'
 import { AppTheme } from '@/app/constants'
 import { type AppState } from '@/app/definitions'
 
@@ -70,4 +71,7 @@ export const defaultAppConfig = {
   },
   components: {},
   defaults: {},
+  icons: {
+    aliases: defaultIconAliases,
+  },
 } satisfies Omit<AppState, 'name'>

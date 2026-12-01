@@ -19,7 +19,7 @@
               {{ getItemFromItemsPool(input)?.text }}
               <SIcon
                 v-if="closableChips"
-                icon="mdi-close"
+                icon="$close"
                 size="small"
                 class="s_autocomplete__selectedItemCloseIcon"
                 @click="removeInput(input)"
@@ -39,7 +39,7 @@
           {{ getItemFromItemsPool(model as AutocompleteModelTypeBase)?.text }}
           <SIcon
             v-if="closableChips"
-            icon="mdi-close"
+            icon="$close"
             class="s_autocomplete__selectedItemCloseIcon"
             size="small"
             @click="removeInput(model as AutocompleteModelTypeBase)"
@@ -76,7 +76,7 @@
             variant="icon"
             size="small"
           >
-            <SIcon icon="mdi-close"></SIcon>
+            <SIcon icon="$clear"></SIcon>
           </SButton>
           <SProgressCircular v-if="loading" :size="20" :aria-label="loadingAriaLabel" indeterminate></SProgressCircular>
         </OnClickOutside>
@@ -134,7 +134,7 @@
               @click="onSelectUnlisted"
             >
               <SListItemIcon v-if="isMultiple" class="s_autocomplete__checkboxIcon">
-                <SIcon icon="mdi-plus" size="small"></SIcon>
+                <SIcon icon="$plus" size="small"></SIcon>
               </SListItemIcon>
               <SListItemContent>Add "{{ queryText.trim() }}"</SListItemContent>
               <span></span>

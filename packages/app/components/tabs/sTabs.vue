@@ -30,7 +30,7 @@
         aria-hidden="true"
         @click="scrollBackward"
       >
-        <SIcon icon="mdi-chevron-left"></SIcon>
+        <SIcon icon="$prev"></SIcon>
       </SButton>
       <SButton
         v-if="isEndHidden"
@@ -41,7 +41,7 @@
         aria-hidden="true"
         @click="scrollForward"
       >
-        <SIcon icon="mdi-chevron-right"></SIcon>
+        <SIcon icon="$next"></SIcon>
       </SButton>
     </template>
   </SToggleButtonGroup>

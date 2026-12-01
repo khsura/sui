@@ -15,8 +15,8 @@ Root container managing the active item.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string \| number \| boolean \| symbol` | `undefined` | Active item's `value` (use `v-model`) |
-| `nextIcon` | `MaterialDesignIcon` | `'mdi-chevron-right'` | Next navigation icon |
-| `prevIcon` | `MaterialDesignIcon` | `'mdi-chevron-left'` | Previous navigation icon |
+| `nextIcon` | `MaterialDesignIcon` | `'$next'` | Next navigation icon |
+| `prevIcon` | `MaterialDesignIcon` | `'$prev'` | Previous navigation icon |
 | `hideArrows` | `boolean` | `false` | Hide navigation arrows |
 | `touch` | `boolean \| TouchHandlers` | `false` | `true` enables swipe left/right; an object supplies custom touch handlers |
 | `noAnimation` | `boolean` | `false` | Disable slide transition |

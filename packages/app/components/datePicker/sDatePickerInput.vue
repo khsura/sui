@@ -31,7 +31,7 @@
           @keydown.esc="onEscape"
         />
         <span class="s_datePickerInput__suffix" @mousedown.prevent @click="toggleMenu">
-          <SIcon icon="mdi-calendar" />
+          <SIcon icon="$calendar" />
         </span>
       </div>
       <SFormInputError v-if="!hideDetails && !hideError" :id="errorId" :errors="errors" />
@@ -104,8 +104,8 @@ const rawProps = withDefaults(defineProps<PropsDatePickerInput>(), {
   dateFormat: datePickerDisplayFormat.date,
   monthFormat: datePickerDisplayFormat.month,
   yearFormat: datePickerDisplayFormat.year,
-  carouselPrevIcon: 'mdi-chevron-left',
-  carouselNextIcon: 'mdi-chevron-right',
+  carouselPrevIcon: '$prev',
+  carouselNextIcon: '$next',
   carouselPrevAriaLabel: 'Previous',
   carouselNextAriaLabel: 'Next',
 })

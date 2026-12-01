@@ -27,7 +27,7 @@ Live examples: [SFileInput in Storybook](https://sui.surakh.com/?path=/docs/ui-c
 | `loadingAriaLabel` | `string` | `'Loading'` | Accessible name of the spinner |
 | `countText` | `string` | `'{count} files'` | The `count` display text; `{count}` is replaced |
 | `dropText` | `string` | `'Drop files here or click to browse'` | The drop zone's call to action |
-| `icon` | `string` | `'mdi-paperclip'` / `'mdi-cloud-upload-outline'` | Icon per variant; `''` hides it |
+| `icon` | `string` | `'$file'` / `'$upload'` | Icon per variant; `''` hides it |
 | `dense` | `boolean` | `false` | Smaller paddings |
 | `size` | `'mini' \| 'small' \| 'default' \| 'large' \| 'extra'` | `undefined` | Text size, as SInput |
 | `rules` | `FormInputModelValueRule[]` | `undefined` | Validation rules; see `getFileInputRules` below |

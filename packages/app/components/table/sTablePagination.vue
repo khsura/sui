@@ -18,13 +18,13 @@
       >
       <div class="s_tablePagination__actions">
         <SButton variant="icon" aria-label="First page" @click="pageIndex = 0" :disabled="!canGoToFirst || loading">
-          <SIcon icon="mdi-chevron-double-left"></SIcon>
+          <SIcon icon="$first"></SIcon>
         </SButton>
         <SButton variant="icon" aria-label="Previous page" @click="pageIndex--" :disabled="!canGoToFirst || loading">
-          <SIcon icon="mdi-chevron-left" />
+          <SIcon icon="$prev" />
         </SButton>
         <SButton variant="icon" aria-label="Next page" @click="pageIndex++" :disabled="!canGoToLast || loading">
-          <SIcon icon="mdi-chevron-right" />
+          <SIcon icon="$next" />
         </SButton>
         <SButton
           variant="icon"
@@ -32,7 +32,7 @@
           @click="pageIndex = lastPageIndex"
           :disabled="!canGoToLast || loading"
         >
-          <SIcon icon="mdi-chevron-double-right"></SIcon>
+          <SIcon icon="$last"></SIcon>
         </SButton>
       </div>
     </slot>

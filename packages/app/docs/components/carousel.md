@@ -22,11 +22,11 @@ Root carousel container.
 | `hideDelimiters` | `boolean` | `false` | Hide navigation dots |
 | `hideDelimiterBackground` | `boolean` | `false` | Hide dots background |
 | `controlsBackgroundColor` | `string` | `'#0000004d'` | Background of the dots strip |
-| `delimiterIcon` | `MaterialDesignIcon` | `'mdi-circle'` | Custom dot icon |
+| `delimiterIcon` | `MaterialDesignIcon` | `'$delimiter'` | Custom dot icon |
 | `verticalDelimiters` | `boolean \| 'left' \| 'right'` | `false` | Stack dots vertically on the left/right edge |
 | `hideArrows` | `boolean` | `false` | Hide prev/next arrows |
-| `prevIcon` | `MaterialDesignIcon` | `'mdi-chevron-left'` | Previous arrow icon |
-| `nextIcon` | `MaterialDesignIcon` | `'mdi-chevron-right'` | Next arrow icon |
+| `prevIcon` | `MaterialDesignIcon` | `'$prev'` | Previous arrow icon |
+| `nextIcon` | `MaterialDesignIcon` | `'$next'` | Next arrow icon |
 | `touch` | `boolean \| TouchHandlers` | `true` | Enable swipe gestures |
 | `noAnimation` | `boolean` | `false` | Disable slide transition |
 | `selectedClass` | `string` | `undefined` | Class added to the active item |

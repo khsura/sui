@@ -3,6 +3,6 @@ import { type FileInputVariantType } from '@/app/types'
 
 /** SFileInput's icon for each variant when the `icon` prop is not set. */
 export const fileInputDefaultIcons = {
-  [FileInputVariant.input]: 'mdi-paperclip',
-  [FileInputVariant.dropzone]: 'mdi-cloud-upload-outline',
+  [FileInputVariant.input]: '$file',
+  [FileInputVariant.dropzone]: '$upload',
 } satisfies Record<FileInputVariantType, string>

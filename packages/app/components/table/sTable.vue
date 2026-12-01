@@ -50,7 +50,7 @@
                 <SIcon
                   v-if="foldable"
                   class="s_table__groupFoldIcon"
-                  :icon="getIsFolded(group) ? 'mdi-chevron-right' : 'mdi-chevron-down'"
+                  :icon="getIsFolded(group) ? '$tableGroupExpand' : '$tableGroupCollapse'"
                   size="small"
                 ></SIcon>
                 <slot

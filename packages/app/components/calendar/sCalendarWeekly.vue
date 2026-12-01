@@ -58,7 +58,7 @@
             class="s_calendarWeekly__allDayMoreButton"
             @click.stop="toggleAllDayEventsForWeek(week)"
           >
-            <SIcon :icon="isAllDayExpandedForWeek(week) ? 'mdi-chevron-up' : 'mdi-chevron-down'"></SIcon>
+            <SIcon :icon="isAllDayExpandedForWeek(week) ? '$collapse' : '$expand'"></SIcon>
           </SButton>
         </div>
         <div v-if="showWeek" class="s_calendarWeekly__allDayWeeknumber"></div>

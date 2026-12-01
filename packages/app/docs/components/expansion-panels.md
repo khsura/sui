@@ -17,7 +17,7 @@ Root container that manages the expanded state.
 | `modelValue` | `Array<string \| number> \| null` | `[]` | `value` (or `index`) of each expanded panel |
 | `multiple` | `boolean` | `false` | Allow multiple panels open simultaneously |
 | `mandatory` | `boolean` | `false` | At least one panel must always be open (opens the first panel if the model is empty) |
-| `expandIcon` | `MaterialDesignIcon` | `'mdi-chevron-down'` | Expand/collapse icon |
+| `expandIcon` | `MaterialDesignIcon` | `'$expand'` | Expand/collapse icon |
 | `expandIconSize` | `SizePropertyType` | `undefined` | Icon size |
 
 ### Model

@@ -3,7 +3,7 @@
     <span class="s_chip__content">
       <slot></slot>
       <slot v-if="closable" name="close" :on="{ close }">
-        <SIcon class="s_chip__closeIcon" icon="mdi-close" @click.stop="close"></SIcon>
+        <SIcon class="s_chip__closeIcon" icon="$close" @click.stop="close"></SIcon>
       </slot>
     </span>
   </span>

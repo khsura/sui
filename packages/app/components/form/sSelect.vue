@@ -33,7 +33,7 @@
         </span>
         <span class="s_select__spacer"></span>
         <slot name="dropdownIcon" :color="color" :value="menuModel">
-          <SIcon icon="mdi-chevron-down" :rotated="menuModel"></SIcon>
+          <SIcon icon="$dropdown" :rotated="menuModel"></SIcon>
         </slot>
       </div>
     </div>

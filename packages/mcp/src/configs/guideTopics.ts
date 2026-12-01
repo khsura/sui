@@ -11,6 +11,7 @@ export const guideDefinitions: Record<GuideTopic, GuideDefinition> = {
       { file: GETTING_STARTED_SKILL_PATH, heading: '1. Install (public npm)' },
       { file: GETTING_STARTED_SKILL_PATH, heading: '2. Register the plugin and wrap the app in `SApp`' },
       { file: GETTING_STARTED_SKILL_PATH, heading: '3. Styles and icons' },
+      { file: GETTING_STARTED_SKILL_PATH, heading: 'Icon aliases — `icons`' },
       { file: GETTING_STARTED_SKILL_PATH, heading: '4. Nuxt — `@khsura/sui-nuxt`' },
     ],
   },
@@ -30,6 +31,13 @@ export const guideDefinitions: Record<GuideTopic, GuideDefinition> = {
     summary:
       "Set app-wide default props once with createSUI({ defaults }): per component and global styling props (global: { size: 'small', density: 'compact' }); scope them to a region with SDefaultsProvider.",
     sections: [{ file: GETTING_STARTED_SKILL_PATH, heading: 'Component defaults — `defaults`' }],
+  },
+  icons: {
+    topic: 'icons',
+    title: 'Icon aliases',
+    summary:
+      'Every built-in icon is an alias ($close, $clear, $expand, $prev, $next, …); swap them in one place with createSUI({ icons: { aliases } }) and use them as icon="$close". Lists every alias with its default MDI icon.',
+    sections: [{ file: GETTING_STARTED_SKILL_PATH, heading: 'Icon aliases — `icons`' }],
   },
   display: {
     topic: 'display',

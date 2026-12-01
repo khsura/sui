@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import {
   useComponentDefaultsService,
   useComponentThemeService,
+  useIconAliasService,
   useSizeService,
   useTextColorService,
 } from '@/app/services'
@@ -16,14 +17,15 @@ const props = useComponentDefaultsService('SIcon', rawProps)
 const { classListTextColor, styleListTextColor, isPresetColor } = useTextColorService(props)
 const { themeClasses } = useComponentThemeService(props)
 const { classListSize, styleListSize } = useSizeService(props, { block: 'icon' })
+const { iconClass, isMaterialDesignIcon } = useIconAliasService(() => props.icon)
 
 const classList = computed((): Record<string, boolean | string> => {
   const extras = props.extra?.join?.(' ').trim() ?? ''
 
   return {
     s_icon: true,
-    mdi: true,
-    [props.icon]: !!props.icon,
+    mdi: isMaterialDesignIcon.value,
+    [iconClass.value]: !!iconClass.value,
     [extras]: !!extras,
     ...classListTextColor.value,
     ...classListSize.value,

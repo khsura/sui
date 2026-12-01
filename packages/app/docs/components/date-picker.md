@@ -127,8 +127,8 @@ Text input with a date picker popup. Optionally renders prev/next **carousel** b
 | `block` | `boolean` | `false` | Stretch the field to the width of its container |
 | `width` / `maxWidth` / `minWidth` | `string \| number` | `undefined` | Size of the field; the picker it opens stays 280px wide |
 | `carousel` | `boolean` | `false` | Render prev/next buttons that step the value |
-| `carouselPrevIcon` | `string` | `'mdi-chevron-left'` | Icon of the previous button |
-| `carouselNextIcon` | `string` | `'mdi-chevron-right'` | Icon of the next button |
+| `carouselPrevIcon` | `string` | `'$prev'` | Icon of the previous button |
+| `carouselNextIcon` | `string` | `'$next'` | Icon of the next button |
 | `carouselPrevAriaLabel` | `string` | `'Previous'` | Accessible label of the previous button |
 | `carouselNextAriaLabel` | `string` | `'Next'` | Accessible label of the next button |
 | `min` / `max` | `string` | `undefined` | Bounds of the selectable value. When unset, the picker allows 5 years before and after `today` |

@@ -1,6 +1,6 @@
 ---
 name: sui-getting-started
-description: Set up and configure @khsura/sui in a Vue 3 or Nuxt app. Use when installing @khsura/sui (public npm, migrating off the old GitHub Packages registry), wiring createSUI and the SApp root, importing the stylesheets and @mdi/font icons, adding @khsura/sui-nuxt, overriding theme colors or switching dark mode with useTheme, setting app-wide component defaults, setting up vue-i18n for SUI messages and form rules, importing SUI TypeScript types, setting up the @khsura/sui-mcp MCP server for Claude Code, Cursor, VS Code or Windsurf, or looking up shared props, the component list, composables and common mistakes.
+description: Set up and configure @khsura/sui in a Vue 3 or Nuxt app. Use when installing @khsura/sui (public npm, migrating off the old GitHub Packages registry), wiring createSUI and the SApp root, importing the stylesheets and @mdi/font icons, adding @khsura/sui-nuxt, overriding theme colors or switching dark mode with useTheme, setting app-wide component defaults, swapping built-in icons with icon aliases ($close, $expand, createSUI icons), setting up vue-i18n for SUI messages and form rules, importing SUI TypeScript types, setting up the @khsura/sui-mcp MCP server for Claude Code, Cursor, VS Code or Windsurf, or looking up shared props, the component list, composables and common mistakes.
 ---
 
 # SUI — Getting Started in a consumer app
@@ -101,6 +101,8 @@ For a full-screen app on iPhone (a PWA, a Capacitor/Cordova shell, a web view), 
 
 `SIcon` (and every `icon` / `prependIcon` / `appendIcon` prop) renders an MDI **class name** (`icon="mdi-home"`). Without the `@mdi/font` stylesheet it renders an empty box — no error.
 
+The icons SUI components draw themselves (close, chevrons, pagination arrows, …) are aliases such as `$close` and `$prev`; swap them all at once with `createSUI({ icons: { aliases } })` — see [Icon aliases](#icon-aliases--icons).
+
 ---
 
 ## 4. Nuxt — `@khsura/sui-nuxt`
@@ -144,6 +146,7 @@ Options (type `AppStateOptions`) are deep-merged with the built-in defaults (exp
 | `themes` | `{ light?: ThemeConfigOptions, dark?: ThemeConfigOptions }` | Per-theme `presetColors` and `appColors` |
 | `display` | `{ thresholds?, scrollBarWidth? }` | Breakpoints and scrollbar width |
 | `defaults` | `ComponentDefaultsOptions` | App-wide default props: per component (`SButton: {…}`) and `global` styling props (`global: { size: 'small', density: 'compact' }`) — typed |
+| `icons` | `IconOptions` | `{ aliases }`: the icon class behind each `$alias` (`$close`, `$prev`, …) that SUI components render; see [Icon aliases](#icon-aliases--icons) |
 | `components` | `{ [ComponentName]: Record<string, unknown> }` | **Deprecated** untyped alias of the per-component part of `defaults` |
 
 ### Theme colors
@@ -207,6 +210,53 @@ Resolution order for every prop: **prop on the element > `defaults.<Component>` 
 - **Density — for a compact admin look, set global density once instead of per-component heights/paddings:** `defaults: { global: { density: 'compact' } }` (`'default' | 'comfortable' | 'compact'`). It lowers fields (`SInput`, `STextarea`, `SNumberInput`, `SFileInput`, `SSelect`, `SAutocomplete`), `SButton`, `SChip`, `SList`/`SListItem` rows, `STable` rows and `SToolbar` together, so fields and buttons in an `SFormRow` stay level: one step is 4px (fields/buttons 36 → 32 → 28px, list and table rows 48 → 44 → 40px). Never fake it with inline `style="height: …"`, `padding` or `:deep(.s_input__input)` overrides — they drift from the buttons beside the field. A `density` prop on one element still wins; the older `dense` booleans keep working unchanged and are independent of `density`.
 - `components: { … }` (the older untyped option) still works as the per-component layer; `defaults` wins when both set the same prop. Prefer `defaults`.
 - **Scoped to a region** (since 1.22.0): wrap a dense toolbar or filter bar in `<SDefaultsProvider :defaults="{ global: { size: 'small' }, SInput: { dense: true } }">` instead of `size="small"` on each component. It takes the same typed object, merges onto the layer above it (outer provider or `createSUI`) per component and per prop (`global` too), renders no element, and an explicit prop still wins. Recipe: `dense-toolbar`.
+
+### Icon aliases — `icons`
+
+Every icon SUI components draw themselves (close, clear, chevrons, pagination arrows, the date picker's calendar, …) is an **alias**: the component asks for `$close`, `$prev`, … and `SIcon` looks the name up in the app's alias map. Change the map once in `createSUI` and every built-in icon follows; the defaults are the MDI icons SUI has always used, so nothing changes until you override one.
+
+```ts
+// main.ts
+app.use(
+  createSUI({
+    icons: {
+      aliases: {
+        close: 'mdi-close-circle', // SChip close and SAutocomplete chip remove
+        prev: 'mdi-arrow-left',
+        next: 'mdi-arrow-right',
+        logo: 'mdi-rocket', // your own alias: <SIcon icon="$logo" />
+      },
+    },
+  }),
+)
+```
+
+Use an alias anywhere an icon class goes: `<SIcon icon="$close" />`, `<SWindow prev-icon="$prev">`. The option is typed (`IconOptions`; the built-in names are `IconAliasName`, the defaults `defaultIconAliases`), deep-merged with the defaults, so pass only what you change.
+
+| Alias | Default icon | Used by |
+| --- | --- | --- |
+| `$close` | `mdi-close` | `SChip` close button, `SAutocomplete` chip remove |
+| `$clear` | `mdi-close` | `clearable` button of `SAutocomplete` and `SFileInput` |
+| `$plus` | `mdi-plus` | `SNumberInput` increment (split), `SAutocomplete` "create item" row |
+| `$minus` | `mdi-minus` | `SNumberInput` decrement (split) |
+| `$expand` | `mdi-chevron-down` | `SExpansionPanels` header, `SListItemGroup`, `SCalendar` weekly all-day toggle (closed), `SNumberInput` decrement (stacked) |
+| `$collapse` | `mdi-chevron-up` | `SCalendar` weekly all-day toggle (open), `SNumberInput` increment (stacked) |
+| `$dropdown` | `mdi-chevron-down` | `SSelect` |
+| `$prev` | `mdi-chevron-left` | `SPagination`, `STablePagination`, `STabs`, `SSlideGroup`, `SWindow`, `SCarousel`, `SDatePicker` |
+| `$next` | `mdi-chevron-right` | same as `$prev` |
+| `$first` | `mdi-chevron-double-left` | `SPagination`, `STablePagination` |
+| `$last` | `mdi-chevron-double-right` | `SPagination`, `STablePagination` |
+| `$calendar` | `mdi-calendar` | `SDatePickerInput` |
+| `$delimiter` | `mdi-circle` | `SCarousel` dots |
+| `$tableGroupExpand` | `mdi-chevron-right` | `STable` folded group row |
+| `$tableGroupCollapse` | `mdi-chevron-down` | `STable` open group row |
+| `$file` | `mdi-paperclip` | `SFileInput` (`variant="input"`) |
+| `$upload` | `mdi-cloud-upload-outline` | `SFileInput` (`variant="dropzone"`) |
+| `$account` | `mdi-account` | `SAvatar` fallback icon |
+
+- **Unknown alias:** `icon="$nope"` does not throw. It renders an empty icon (no icon class, the box keeps its size) and logs one `console.warn` per unknown name. Add the name to `icons.aliases` to fix it.
+- **Another icon font:** an alias value can be any class string (`'fa-solid fa-xmark'`). `SIcon` adds the `mdi` base class only when the icon class starts with `mdi-`; load that font's stylesheet yourself.
+- A value without the `$` prefix is used as it is (`icon="mdi-home"`), so existing templates keep working.
 
 ---
 

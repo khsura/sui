@@ -32,12 +32,20 @@ describe('guide tools', () => {
     expect(tools.map((tool) => tool.name)).toEqual(expect.arrayContaining(['list_guides', 'get_guide']))
   })
 
-  it('list_guides lists all six topics', async () => {
+  it('list_guides lists all seven topics', async () => {
     const client = await connectClient()
     const text = responseText(await client.callTool({ name: 'list_guides', arguments: {} }))
 
-    expect(text).toContain('6 guides.')
-    for (const topic of ['installation', 'theming', 'component-defaults', 'display', 'i18n', 'common-mistakes']) {
+    expect(text).toContain('7 guides.')
+    for (const topic of [
+      'installation',
+      'theming',
+      'component-defaults',
+      'icons',
+      'display',
+      'i18n',
+      'common-mistakes',
+    ]) {
       expect(text).toContain(`| \`${topic}\` |`)
     }
   })

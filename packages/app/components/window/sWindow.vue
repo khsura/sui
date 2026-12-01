@@ -49,8 +49,8 @@ import {
 import { type GroupItemValue } from '@/app/types'
 
 const rawProps = withDefaults(defineProps<PropsWindow>(), {
-  nextIcon: 'mdi-chevron-right',
-  prevIcon: 'mdi-chevron-left',
+  nextIcon: '$next',
+  prevIcon: '$prev',
 })
 
 const props = useComponentDefaultsService('SWindow', rawProps)

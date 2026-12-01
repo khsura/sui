@@ -19,7 +19,7 @@ Docs: https://sui.surakh.com/?path=/docs/ui-components-avatar--docs
 | `borderRadius` | `` number \| "rounded" \| "tile" \| `${number}%` \| `${number}em` \| `${number}px` \| `${number}rem` \| `${number}vh` \| `${number}vw` \| null `` | — | no | — | — |
 | `color` | `string` | — | no | — | — |
 | `colorThreshold` | `number` | — | no | — | — |
-| `icon` | `string` | — | no | — | Material Design icon shown when there is neither an image nor text. Defaults to `mdi-account`. |
+| `icon` | `string` | — | no | — | Material Design icon shown when there is neither an image nor text. Defaults to `$account` (`mdi-account` unless `createSUI({ icons })` changes it). |
 | `image` | `string` | — | no | — | Image URL. When it is missing or fails to load, the avatar shows `text`, then `icon`. Do not put an `<img>` in the slot. |
 | `outlined` | `boolean \| null` | — | no | — | — |
 | `size` | `SizePropertyUnionType` | — | no | — | — |

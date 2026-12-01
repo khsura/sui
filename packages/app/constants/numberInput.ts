@@ -11,12 +11,12 @@ export const numberInputIncrementLabel = 'Increase'
 /** Default accessible name of the decrement button. */
 export const numberInputDecrementLabel = 'Decrease'
 /** Icon of the increment button. */
-export const numberInputIncrementIcon = 'mdi-plus'
+export const numberInputIncrementIcon = '$plus'
 /** Icon of the decrement button. */
-export const numberInputDecrementIcon = 'mdi-minus'
+export const numberInputDecrementIcon = '$minus'
 /** Icon of the increment button when the buttons are stacked. */
-export const numberInputStackedIncrementIcon = 'mdi-chevron-up'
+export const numberInputStackedIncrementIcon = '$collapse'
 /** Icon of the decrement button when the buttons are stacked. */
-export const numberInputStackedDecrementIcon = 'mdi-chevron-down'
+export const numberInputStackedDecrementIcon = '$expand'
 /** Most decimal places `Number.prototype.toFixed` accepts. */
 export const numberInputMaxPrecision = 100

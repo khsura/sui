@@ -56,6 +56,17 @@ describe('useGuideCatalogService', () => {
     expect(text).not.toContain('### Component defaults')
   })
 
+  it('icons lists the icon aliases and the createSUI option', () => {
+    const text = guideText('icons')
+
+    expect(text).toContain('### Icon aliases — `icons`')
+    expect(text).toContain('icons: {')
+    expect(text).toContain('| `$close` | `mdi-close` |')
+    expect(text).toContain('| `$prev` | `mdi-chevron-left` |')
+    expect(text).toContain('Unknown alias')
+    expect(guideText('installation')).toContain('### Icon aliases — `icons`')
+  })
+
   it('display covers useDisplay and the breakpoint table', () => {
     const text = guideText('display')
 
