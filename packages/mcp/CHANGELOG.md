@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/khsura/sui/compare/sui-mcp-v0.5.0...sui-mcp-v0.6.0) (2026-12-01)
+
+
+### Features
+
+* **app:** icon aliases ($close, $expand, …) configurable with createSUI({ icons: { aliases } }) ([3dfc7e6](https://github.com/khsura/sui/commit/3dfc7e6728ee970c81967433fca3a01681a4997b))
+
+
+### Bug Fixes
+
+* **app:** expansion panels open from their v-model value and fit their content ([f7d7a4d](https://github.com/khsura/sui/commit/f7d7a4d44e097a9fe359aa912853c34aaffa9a4e))
+
 ## [0.5.0](https://github.com/khsura/sui/compare/sui-mcp-v0.4.0...sui-mcp-v0.5.0) (2026-11-22)
 
 

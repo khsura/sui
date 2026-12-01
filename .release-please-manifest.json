@@ -1,6 +1,6 @@
 {
-  ".": "1.20.0",
-  "packages/app": "1.22.0",
+  ".": "1.21.0",
+  "packages/app": "1.23.0",
   "packages/shared": "1.6.0",
-  "packages/mcp": "0.5.0"
+  "packages/mcp": "0.6.0"
 }
