@@ -17,6 +17,7 @@ import {
   SExpansionPanels,
   SIcon,
   SImage,
+  SInput,
   SList,
   SListItem,
   SListItemAction,
@@ -629,6 +630,72 @@ export const ListsAndPanels = {
       const contentText = getTextRect(content)
 
       assertThat(Math.abs(headerText.left - contentText.left) <= pixelTolerance, 'the panel content is not aligned')
+    })
+  },
+} satisfies StoryObj
+
+// A form section inside expansion panels: the first panel is opened by its string `value` in the
+// initial model and holds fields with hints; clicking the second one opens it with taller content.
+// An open panel must fit its content (nothing clipped), however tall the fields are.
+export const PanelFormFields = {
+  tags: ['visual'],
+  render: () => ({
+    components: { SExpansionPanel, SExpansionPanelContent, SExpansionPanelHeader, SExpansionPanels, SInput },
+    setup: () => ({ openPanels: ref(['specialCases']) }),
+    template: /* html */ `
+      <SExpansionPanels v-model="openPanels" multiple class="stress-form-panels">
+        <SExpansionPanel value="specialCases" class="stress-form-panel-special">
+          <SExpansionPanelHeader>Special cases</SExpansionPanelHeader>
+          <SExpansionPanelContent>
+            <SInput label="Social insurance base (₮)" />
+            <p class="s_text--caption">Leave empty to use the company policy.</p>
+            <SInput label="Employer-only share (%)" />
+            <p class="s_text--caption">Paid by the employer only.</p>
+          </SExpansionPanelContent>
+        </SExpansionPanel>
+        <SExpansionPanel value="more" class="stress-form-panel-more">
+          <SExpansionPanelHeader>More settings</SExpansionPanelHeader>
+          <SExpansionPanelContent>
+            <template v-for="field in 5" :key="field">
+              <SInput :label="'Field ' + field" />
+              <p class="s_text--caption">A hint under the field.</p>
+            </template>
+          </SExpansionPanelContent>
+        </SExpansionPanel>
+      </SExpansionPanels>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const assertPanelFitsContent = (panelSelector: string) => {
+      const content = canvasElement.querySelector(`${panelSelector} .s_expansionPanelContent`)
+      const clip = canvasElement.querySelector<HTMLElement>(`${panelSelector} .s_expansionPanelContent__clip`)
+      const hints = canvasElement.querySelectorAll(`${panelSelector} .s_text--caption`)
+      const lastHint = hints[hints.length - 1] ?? null
+
+      assertThat(!!content?.classList.contains('s_expansionPanelContent--expanded'), `${panelSelector} is not open`)
+      assertThat(
+        !!clip && clip.scrollHeight - clip.clientHeight <= pixelTolerance,
+        `${panelSelector} clips its content`,
+      )
+      assertThat(
+        getRect(lastHint).bottom <= getRect(clip).bottom + pixelTolerance,
+        `${panelSelector} cuts off its last field hint`,
+      )
+    }
+
+    await waitFor(() => {
+      assertNoPageOverflow(canvasElement)
+      assertPanelFitsContent('.stress-form-panel-special')
+    })
+
+    const moreHeader = canvasElement.querySelector<HTMLElement>('.stress-form-panel-more .s_expansionPanelHeader')
+
+    if (moreHeader) {
+      await userEvent.click(moreHeader)
+    }
+
+    await waitFor(() => {
+      assertPanelFitsContent('.stress-form-panel-more')
     })
   },
 } satisfies StoryObj
